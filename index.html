@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART NDT — Wireframe 6 Pages</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+--bg:#ffffff;--bg2:#f7f8fa;--bg3:#eef0f4;
+--surface:#ffffff;--surface2:#f0f2f5;
+--text:#1a1a2e;--text2:#4a4a5a;--text3:#8a8a9a;
+--accent:#0052cc;--accent2:#0065ff;--accent-light:#e6f0ff;
+--green:#00875a;--green-light:#e3fcef;
+--orange:#e67e22;--orange-light:#fef5e7;
+--red:#de350b;--border:#e1e4e8;--border2:#d0d4da;
+--font:'Be Vietnam Pro',system-ui,sans-serif;
+--radius:8px;--radius-lg:12px;--radius-xl:16px;
+--shadow:0 1px 3px rgba(0,0,0,.06),0 1px 2px rgba(0,0,0,.04);
+--shadow-md:0 4px 12px rgba(0,0,0,.08);
+--shadow-lg:0 8px 30px rgba(0,0,0,.1);
+--max-w:1200px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* === NAV === */
+.nav{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 2rem}
+.nav-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav-logo{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.1rem}
+.nav-logo-icon{width:32px;height:32px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;border-radius:6px;font-size:13px;font-weight:800}
+.nav-logo span{color:var(--accent)}
+.nav-menu{display:flex;gap:.25rem;align-items:center}
+.nav-menu a{padding:.5rem .9rem;font-size:.85rem;font-weight:500;color:var(--text2);border-radius:6px;transition:all .2s}
+.nav-menu a:hover,.nav-menu a.active{color:var(--accent);background:var(--accent-light)}
+.nav-lang{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-left:.75rem}
+.nav-lang a{padding:.35rem .6rem;font-size:.75rem;font-weight:600;color:var(--text3)}
+.nav-lang a.active{background:var(--accent);color:#fff}
+.nav-cta{margin-left:.75rem;background:var(--accent);color:#fff;padding:.55rem 1.25rem;border-radius:var(--radius);font-size:.85rem;font-weight:600;border:none;cursor:pointer;transition:all .2s;font-family:var(--font)}
+.nav-cta:hover{background:var(--accent2);box-shadow:var(--shadow-md)}
+
+/* === PAGE DIVIDER === */
+.page-divider{background:var(--accent);color:#fff;text-align:center;padding:.6rem;font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
+
+/* === COMMON === */
+.container{max-width:var(--max-w);margin:0 auto;padding:0 2rem}
+section{padding:4rem 0}
+.section-badge{display:inline-flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:.75rem}
+.section-badge::before{content:'';width:24px;height:2px;background:var(--accent)}
+.section-title{font-size:clamp(1.6rem,3.5vw,2.4rem);font-weight:700;line-height:1.25;margin-bottom:.5rem;color:var(--text)}
+.section-desc{font-size:1rem;color:var(--text2);max-width:600px;line-height:1.7}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.75rem;border-radius:var(--radius);font-size:.9rem;font-weight:600;font-family:var(--font);cursor:pointer;transition:all .2s;border:none}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent2);box-shadow:var(--shadow-md)}
+.btn-outline{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}.btn-outline:hover{background:var(--accent-light)}
+.btn-sm{padding:.5rem 1rem;font-size:.8rem}
+
+/* === PAGE: HOME === */
+.hero{padding:5rem 0 4rem;background:linear-gradient(135deg,#f8faff 0%,#eef2ff 100%);position:relative;overflow:hidden}
+.hero::after{content:'';position:absolute;right:-100px;top:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(0,82,204,.06),transparent 70%);pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:var(--green-light);color:var(--green);padding:.4rem .9rem;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:1rem}
+.hero-badge::before{content:'';width:6px;height:6px;background:var(--green);border-radius:50%}
+.hero h1{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;line-height:1.2;margin-bottom:1rem}
+.hero h1 span{color:var(--accent)}
+.hero-text{font-size:1.05rem;color:var(--text2);line-height:1.7;margin-bottom:2rem;max-width:480px}
+.hero-actions{display:flex;gap:.75rem;flex-wrap:wrap}
+.hero-visual{background:var(--bg3);border-radius:var(--radius-xl);height:360px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.9rem;border:2px dashed var(--border2);position:relative}
+.hero-visual span{text-align:center;padding:2rem}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);margin-top:3rem;border-radius:var(--radius-lg);overflow:hidden}
+.stat{background:var(--surface);padding:1.5rem;text-align:center}
+.stat-num{font-size:1.8rem;font-weight:800;color:var(--accent);line-height:1}
+.stat-label{font-size:.78rem;color:var(--text3);margin-top:.35rem;font-weight:500}
+
+/* Product Grid */
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem}
+.product-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;transition:all .25s;cursor:pointer;position:relative;overflow:hidden}
+.product-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-2px)}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--accent);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.product-card:hover::before{transform:scaleX(1)}
+.pc-icon{width:44px;height:44px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;border-radius:var(--radius);font-weight:800;font-size:.85rem;margin-bottom:1rem}
+.pc-title{font-size:1rem;font-weight:700;margin-bottom:.5rem}
+.pc-desc{font-size:.85rem;color:var(--text2);line-height:1.6;margin-bottom:1rem}
+.pc-tags{display:flex;flex-wrap:wrap;gap:.3rem}
+.pc-tag{font-size:.7rem;padding:.2rem .5rem;background:var(--bg2);border-radius:4px;color:var(--text3);font-weight:500}
+
+/* Certification */
+.cert-row{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap}
+.cert-badge{display:flex;align-items:center;gap:.75rem;padding:1rem 1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);flex:1;min-width:200px}
+.cert-icon{font-size:1.4rem;font-weight:800;color:var(--accent);min-width:50px;text-align:center}
+.cert-info{font-size:.82rem;color:var(--text2);line-height:1.4}
+.cert-info strong{display:block;color:var(--text);font-size:.88rem}
+
+/* CTA Banner */
+.cta-banner{background:var(--accent);color:#fff;border-radius:var(--radius-xl);padding:3rem;display:flex;align-items:center;justify-content:space-between;margin-top:3rem;gap:2rem;flex-wrap:wrap}
+.cta-banner h3{font-size:1.4rem;font-weight:700}
+.cta-banner p{font-size:.9rem;opacity:.85;margin-top:.25rem}
+.cta-banner .btn{background:#fff;color:var(--accent);font-weight:700}
+.cta-banner .btn:hover{box-shadow:var(--shadow-lg)}
+
+/* === PAGE: ABOUT === */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;margin-top:2rem;align-items:start}
+.about-placeholder{background:var(--bg3);border:2px dashed var(--border2);border-radius:var(--radius-lg);height:320px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.85rem}
+.about-content h3{font-size:1.1rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.about-content h3::before{content:'';width:4px;height:20px;background:var(--accent);border-radius:2px}
+.about-content p{font-size:.92rem;color:var(--text2);line-height:1.7;margin-bottom:1.5rem}
+.supply-chain{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;margin:2rem 0;padding:1.5rem;background:var(--bg2);border-radius:var(--radius-lg)}
+.sc-step{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:.8rem 1rem;text-align:center;flex:1;min-width:150px}
+.sc-step strong{display:block;font-size:.85rem;color:var(--accent)}
+.sc-step span{font-size:.75rem;color:var(--text3)}
+.sc-arrow{color:var(--accent);font-size:1.2rem;font-weight:700}
+
+/* === PAGE: PRODUCTS === */
+.filter-bar{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.filter-btn{padding:.5rem 1rem;border:1px solid var(--border);border-radius:20px;font-size:.8rem;font-weight:500;background:var(--surface);color:var(--text2);cursor:pointer;transition:all .2s;font-family:var(--font)}
+.filter-btn:hover,.filter-btn.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.product-detail{display:grid;grid-template-columns:1fr 1fr;gap:2rem;margin-top:2rem;padding:2rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.pd-image{background:var(--bg3);border:2px dashed var(--border2);border-radius:var(--radius);height:280px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.85rem}
+.pd-info h3{font-size:1.3rem;font-weight:700;margin-bottom:.5rem}
+.pd-info .pd-cat{font-size:.75rem;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:.75rem}
+.pd-info p{font-size:.9rem;color:var(--text2);line-height:1.7;margin-bottom:1rem}
+.pd-specs{margin:1rem 0}
+.pd-spec{display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem}
+.pd-spec dt{color:var(--text3);font-weight:500}
+.pd-spec dd{font-weight:600}
+.pd-actions{display:flex;gap:.75rem;margin-top:1.5rem}
+.eco-highlight{margin-top:3rem;padding:2rem;background:linear-gradient(135deg,var(--green-light),#f0fdf4);border:1px solid #b8e6c8;border-radius:var(--radius-lg)}
+.eco-highlight h3{color:var(--green);font-size:1.1rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5rem}
+.eco-highlight p{font-size:.9rem;color:var(--text2);line-height:1.7}
+.eco-tags{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.eco-tag{background:#fff;border:1px solid #b8e6c8;color:var(--green);padding:.35rem .8rem;border-radius:20px;font-size:.78rem;font-weight:600}
+
+/* === PAGE: APPLICATIONS === */
+.app-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2rem}
+.app-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:center;transition:all .2s;cursor:pointer}
+.app-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md)}
+.app-icon{font-size:2rem;margin-bottom:.75rem}
+.app-card h4{font-size:.9rem;font-weight:700;margin-bottom:.35rem}
+.app-card p{font-size:.78rem;color:var(--text3);line-height:1.5}
+
+/* === PAGE: BLOG === */
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2rem}
+.blog-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;transition:all .2s}
+.blog-card:hover{box-shadow:var(--shadow-md)}
+.blog-thumb{height:160px;background:var(--bg3);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.8rem;border-bottom:1px solid var(--border)}
+.blog-body{padding:1.25rem}
+.blog-date{font-size:.72rem;color:var(--text3);font-weight:500;margin-bottom:.35rem}
+.blog-body h4{font-size:.95rem;font-weight:700;margin-bottom:.35rem;line-height:1.4}
+.blog-body p{font-size:.82rem;color:var(--text2);line-height:1.6}
+.download-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+.dl-card{display:flex;align-items:center;gap:1rem;padding:1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);transition:all .2s}
+.dl-card:hover{border-color:var(--accent)}
+.dl-icon{width:44px;height:44px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;border-radius:var(--radius);font-size:.75rem;font-weight:800;flex-shrink:0}
+.dl-info h4{font-size:.88rem;font-weight:600}
+.dl-info p{font-size:.75rem;color:var(--text3)}
+
+/* === PAGE: CONTACT === */
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;margin-top:2rem}
+.contact-info{display:flex;flex-direction:column;gap:1.5rem}
+.ci-item{display:flex;gap:.75rem}
+.ci-icon{width:40px;height:40px;background:var(--accent-light);color:var(--accent);display:flex;align-items:center;justify-content:center;border-radius:var(--radius);flex-shrink:0;font-size:.85rem;font-weight:700}
+.ci-item h4{font-size:.9rem;font-weight:600;margin-bottom:.15rem}
+.ci-item p{font-size:.85rem;color:var(--text2)}
+.contact-form{display:flex;flex-direction:column;gap:.75rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);font-family:var(--font);font-size:.9rem;color:var(--text);background:var(--surface);outline:none;transition:border-color .2s}
+.contact-form input:focus,.contact-form select:focus,.contact-form textarea:focus{border-color:var(--accent)}
+.contact-form select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238a8a9a' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center}
+.contact-map{margin-top:1.5rem;height:200px;background:var(--bg3);border:2px dashed var(--border2);border-radius:var(--radius);display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:.85rem}
+
+/* === FOOTER === */
+footer{background:var(--text);color:#fff;padding:3rem 0 1.5rem}
+.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:2.5rem}
+.footer-brand p{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.6;margin-top:.75rem}
+.footer-col h5{font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,.35);margin-bottom:.75rem;font-weight:600}
+.footer-col a{display:block;font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:.4rem;transition:color .2s}
+.footer-col a:hover{color:#fff}
+.footer-partner{display:flex;gap:1.5rem;margin-top:1rem}
+.footer-partner-badge{padding:.4rem .8rem;border:1px solid rgba(255,255,255,.15);border-radius:4px;font-size:.7rem;color:rgba(255,255,255,.5)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:1.5rem;display:flex;justify-content:space-between;font-size:.75rem;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:.5rem}
+.footer-disclaimer{margin-top:.75rem;font-size:.7rem;color:rgba(255,255,255,.2);line-height:1.5;font-style:italic;max-width:800px}
+
+/* === RESPONSIVE === */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr}.hero-visual{height:250px}
+  .product-grid,.blog-grid{grid-template-columns:repeat(2,1fr)}
+  .app-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-menu,.nav-lang{display:none}
+  section{padding:3rem 0}
+  .container{padding:0 1.25rem}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .product-grid,.blog-grid,.download-grid{grid-template-columns:1fr}
+  .about-grid,.product-detail,.contact-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .cert-row{flex-direction:column}
+  .cta-banner{flex-direction:column;text-align:center}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#home" class="nav-logo">
+      <div class="nav-logo-icon">S</div>
+      SMART <span>NDT</span>
+    </a>
+    <div class="nav-menu">
+      <a href="#home" class="active">Trang chủ</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#products">Sản phẩm</a>
+      <a href="#applications">Ứng dụng</a>
+      <a href="#resources">Tài liệu</a>
+      <a href="#contact">Liên hệ</a>
+      <div class="nav-lang">
+        <a href="#" class="active">VI</a>
+        <a href="#">EN</a>
+      </div>
+      <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Yêu cầu báo giá</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ==================== PAGE 1: TRANG CHỦ ==================== -->
+<div class="page-divider" id="home">PAGE 1 — TRANG CHỦ (HOME)</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Nhà phân phối ủy quyền MR® Chemie tại Việt Nam</div>
+        <h1>Giải pháp kiểm tra <span>không phá hủy</span> từ CHLB Đức</h1>
+        <p class="hero-text">Hóa chất & thiết bị NDT thương hiệu MR® Chemie — hơn 50 năm kinh nghiệm, đạt tiêu chuẩn EN ISO, ASME, AMS. Dòng Eco Line thân thiện môi trường tiên phong trên thế giới.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Xem sản phẩm</button>
+          <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Yêu cầu báo giá</button>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <span>HERO IMAGE<br>Ảnh sản phẩm NDT / Công nghiệp<br><small style="color:var(--accent)">[Cần anh cung cấp hoặc dùng ảnh từ MR Chemie]</small></span>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Năm kinh nghiệm</div></div>
+      <div class="stat"><div class="stat-num">65+</div><div class="stat-label">Quốc gia phân phối</div></div>
+      <div class="stat"><div class="stat-num">ISO</div><div class="stat-label">Chứng nhận quốc tế</div></div>
+      <div class="stat"><div class="stat-num">Eco</div><div class="stat-label">Công nghệ xanh</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Sản phẩm nổi bật -->
+<section>
+  <div class="container">
+    <div class="section-badge">Sản phẩm</div>
+    <h2 class="section-title">Danh mục sản phẩm MR® Chemie</h2>
+    <p class="section-desc">Hóa chất & thiết bị cho mọi phương pháp kiểm tra không phá hủy</p>
+
+    <div class="product-grid">
+      <div class="product-card" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+        <div class="pc-icon">PT</div>
+        <div class="pc-title">Dye Penetrant Testing</div>
+        <div class="pc-desc">Penetrant đỏ & huỳnh quang, cleaner, developer — chịu nhiệt đến 200°C</div>
+        <div class="pc-tags"><span class="pc-tag">Penetrant</span><span class="pc-tag">Cleaner</span><span class="pc-tag">Developer</span><span class="pc-tag">High Temp</span></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-icon">MP</div>
+        <div class="pc-title">Magnetic Particle Inspection</div>
+        <div class="pc-desc">Bột từ & dung dịch huỳnh quang — công nghệ encapsulation MR® độc quyền</div>
+        <div class="pc-tags"><span class="pc-tag">Bột từ</span><span class="pc-tag">Huỳnh quang</span><span class="pc-tag">MR®114HB</span></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-icon">UV</div>
+        <div class="pc-title">UV Technology</div>
+        <div class="pc-desc">Đèn UV-A LED công nghiệp — đạt chuẩn ASTM E3022, RRES 90061</div>
+        <div class="pc-tags"><span class="pc-tag">UV-A LED</span><span class="pc-tag">ASTM E3022</span></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-icon">UT</div>
+        <div class="pc-title">Ultrasonic Couplants</div>
+        <div class="pc-desc">Bột & gel coupling siêu âm đa độ nhớt, nhiều bề mặt</div>
+        <div class="pc-tags"><span class="pc-tag">Gel</span><span class="pc-tag">Bột coupling</span></div>
+      </div>
+      <div class="product-card" style="border-color:#b8e6c8;background:#fafffe">
+        <div class="pc-icon" style="background:var(--green-light);color:var(--green)">EC</div>
+        <div class="pc-title" style="color:var(--green)">Eco Line — Hóa chất xanh</div>
+        <div class="pc-desc">Phân hủy sinh học 100%, không độc, không gây ung thư, an toàn confined space</div>
+        <div class="pc-tags"><span class="eco-tag">Biodegradable</span><span class="eco-tag">Non-toxic</span><span class="eco-tag">Confined safe</span></div>
+      </div>
+      <div class="product-card">
+        <div class="pc-icon">+</div>
+        <div class="pc-title">Phụ kiện & Thiết bị</div>
+        <div class="pc-desc">ASTM Centrifuge, test blocks, applicators, spray equipment</div>
+        <div class="pc-tags"><span class="pc-tag">Centrifuge</span><span class="pc-tag">Test blocks</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chứng nhận -->
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-badge">Chứng nhận</div>
+    <h2 class="section-title">Đạt tiêu chuẩn quốc tế</h2>
+    <div class="cert-row">
+      <div class="cert-badge"><div class="cert-icon">ISO</div><div class="cert-info"><strong>EN ISO 3452</strong>Kiểm tra thẩm thấu quốc tế</div></div>
+      <div class="cert-badge"><div class="cert-icon">ASME</div><div class="cert-info"><strong>ASME Standards</strong>Kỹ thuật cơ khí Hoa Kỳ</div></div>
+      <div class="cert-badge"><div class="cert-icon">AMS</div><div class="cert-info"><strong>AMS 2644</strong>Tiêu chuẩn hàng không</div></div>
+      <div class="cert-badge"><div class="cert-icon" style="color:var(--green)">ECO</div><div class="cert-info"><strong>Eco Certified</strong>Phân hủy sinh học 100%</div></div>
+    </div>
+
+    <div class="cta-banner">
+      <div>
+        <h3>Cần tư vấn giải pháp NDT?</h3>
+        <p>Đội ngũ kỹ thuật sẽ phản hồi trong 24 giờ làm việc</p>
+      </div>
+      <button class="btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Liên hệ ngay →</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 2: GIỚI THIỆU ==================== -->
+<div class="page-divider" id="about">PAGE 2 — GIỚI THIỆU (ABOUT)</div>
+
+<section>
+  <div class="container">
+    <div class="section-badge">Về chúng tôi</div>
+    <h2 class="section-title">SMART NDT CO., LTD</h2>
+    <p class="section-desc">Nhà phân phối ủy quyền sản phẩm MR® Chemie tại Việt Nam</p>
+
+    <div class="about-grid" style="margin-top:2rem">
+      <div>
+        <div class="about-content">
+          <h3>Giới thiệu công ty</h3>
+          <p style="color:var(--orange);font-style:italic">[Cần anh cung cấp nội dung giới thiệu — lịch sử, tầm nhìn, sứ mệnh, đội ngũ, năng lực]</p>
+          <h3>MR Chemie GmbH — CHLB Đức</h3>
+          <p>"We make the invisible visible" — Công ty gia đình quy mô vừa, trụ sở gần Dortmund, Đức. Hơn 50 năm kinh nghiệm, từ nhà cung cấp aerosol địa phương trở thành thương hiệu NDT hàng đầu thế giới, xuất khẩu đến 65+ quốc gia. Market leaders for high-quality NDT testing materials & equipment.</p>
+          <h3>3AK Chemie Pvt Ltd — Ấn Độ</h3>
+          <p>Licensed Manufacturer & Distribution Partner of MR Chemie GmbH. Năng lực toàn diện: R&D → Manufacturing → Packaging → Distribution → Global Supply.</p>
+        </div>
+      </div>
+      <div class="about-placeholder">ẢNH ĐỘI NGŨ / VĂN PHÒNG<br><small style="color:var(--accent)">[Cần anh cung cấp]</small></div>
+    </div>
+
+    <div class="supply-chain">
+      <div class="sc-step"><strong>MR Chemie GmbH</strong><span>Hãng gốc — Đức</span></div>
+      <div class="sc-arrow">→</div>
+      <div class="sc-step"><strong>3AK Chemie Pvt Ltd</strong><span>Sản xuất — Ấn Độ</span></div>
+      <div class="sc-arrow">→</div>
+      <div class="sc-step" style="border-color:var(--accent)"><strong>SMART NDT</strong><span>Phân phối — Việt Nam</span></div>
+      <div class="sc-arrow">→</div>
+      <div class="sc-step"><strong>Khách hàng</strong><span>Doanh nghiệp VN</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 3: SẢN PHẨM ==================== -->
+<div class="page-divider" id="products">PAGE 3 — SẢN PHẨM (PRODUCTS)</div>
+
+<section>
+  <div class="container">
+    <div class="section-badge">Sản phẩm</div>
+    <h2 class="section-title">Danh mục sản phẩm MR® Chemie</h2>
+    <p class="section-desc">Bộ lọc theo phương pháp kiểm tra</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active">Tất cả</button>
+      <button class="filter-btn">Dye Penetrant (DPT)</button>
+      <button class="filter-btn">Magnetic Particle (MPI)</button>
+      <button class="filter-btn">UV Technology</button>
+      <button class="filter-btn">Ultrasonic (UT)</button>
+      <button class="filter-btn" style="border-color:#b8e6c8;color:var(--green)">Eco Line</button>
+      <button class="filter-btn">Phụ kiện</button>
+    </div>
+
+    <div class="product-grid">
+      <div class="product-card"><div class="pc-icon">PT</div><div class="pc-title">DPT — High Temp (≤200°C)</div><div class="pc-desc">Penetrant, Developer, Cleaner chịu nhiệt cao — Aerospace, Automotive, Manufacturing</div><div class="pc-tags"><span class="pc-tag">≤200°C</span><span class="pc-tag">Fluorescent</span><span class="pc-tag">Red</span></div></div>
+      <div class="product-card"><div class="pc-icon">PT</div><div class="pc-title">DPT — Low Temp</div><div class="pc-desc">Sản phẩm PT cho môi trường nhiệt độ thấp</div><div class="pc-tags"><span class="pc-tag">Low Temp</span></div></div>
+      <div class="product-card" style="border-color:#b8e6c8"><div class="pc-icon" style="background:var(--green-light);color:var(--green)">EC</div><div class="pc-title">DPT — Eco Line</div><div class="pc-desc">Phân hủy sinh học, không độc, dùng trong confined space</div><div class="pc-tags"><span class="eco-tag">Eco</span><span class="eco-tag">Biodegradable</span></div></div>
+      <div class="product-card"><div class="pc-icon">MP</div><div class="pc-title">MR®114HB — Bột từ huỳnh quang</div><div class="pc-desc">Ultra-bright, ready-to-use. Corrosion inhibitor, anti-foam, wetting agents</div><div class="pc-tags"><span class="pc-tag">Fluorescent</span><span class="pc-tag">Encapsulation</span></div></div>
+      <div class="product-card"><div class="pc-icon">UV</div><div class="pc-title">Đèn UV-A LED</div><div class="pc-desc">Cường độ ổn định, tuổi thọ cao. ASTM E3022, RRES 90061</div><div class="pc-tags"><span class="pc-tag">LED</span><span class="pc-tag">ASTM E3022</span></div></div>
+      <div class="product-card"><div class="pc-icon">UT</div><div class="pc-title">Ultrasonic Couplants</div><div class="pc-desc">Gel & bột coupling đa độ nhớt — low → very high viscosity</div><div class="pc-tags"><span class="pc-tag">Gel</span><span class="pc-tag">Powder</span></div></div>
+    </div>
+
+    <!-- Chi tiết sản phẩm mẫu -->
+    <h3 style="margin-top:3rem;font-size:1.1rem;color:var(--text3)">↓ Khi click vào sản phẩm → Trang chi tiết:</h3>
+    <div class="product-detail">
+      <div class="pd-image">ẢNH SẢN PHẨM<br><small style="color:var(--accent)">[Từ catalog MR Chemie / 3AK]</small></div>
+      <div class="pd-info">
+        <div class="pd-cat">Dye Penetrant Testing</div>
+        <h3>DPT — High Temperature (≤200°C)</h3>
+        <p>Penetrant đỏ & huỳnh quang, Developer, Cleaner chịu nhiệt cao — đặc biệt phù hợp cho ngành Aerospace, Automotive, Manufacturing nơi yêu cầu kiểm tra ở nhiệt độ cao.</p>
+        <div class="pd-specs">
+          <dl class="pd-spec"><dt>Nhiệt độ làm việc</dt><dd>≤ 200°C</dd></dl>
+          <dl class="pd-spec"><dt>Tiêu chuẩn</dt><dd>EN ISO 3452, AMS 2644</dd></dl>
+          <dl class="pd-spec"><dt>Loại</dt><dd>Solvent & Water Removable</dd></dl>
+          <dl class="pd-spec"><dt>Xuất xứ</dt><dd>MR Chemie GmbH, Germany</dd></dl>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-primary btn-sm">Yêu cầu báo giá</button>
+          <button class="btn btn-outline btn-sm">Tải TDS (PDF)</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="eco-highlight">
+      <h3>🌿 Eco Line — Lợi thế cạnh tranh của MR® Chemie</h3>
+      <p>Dòng sản phẩm NDT thân thiện môi trường tiên phong trên thế giới. Phân hủy sinh học hoàn toàn, không chứa chất gây ung thư, không độc hại. An toàn tuyệt đối cho kiểm tra trong vùng không gian hẹp (confined space).</p>
+      <div class="eco-tags">
+        <span class="eco-tag">Biodegradable 100%</span>
+        <span class="eco-tag">Non-carcinogenic</span>
+        <span class="eco-tag">Non-toxic</span>
+        <span class="eco-tag">Confined space safe</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 4: ỨNG DỤNG ==================== -->
+<div class="page-divider" id="applications">PAGE 4 — ỨNG DỤNG (APPLICATIONS)</div>
+
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-badge">Ứng dụng</div>
+    <h2 class="section-title">Giải pháp NDT cho mọi ngành</h2>
+    <p class="section-desc">Sản phẩm MR® Chemie phục vụ đa dạng ngành công nghiệp tại Việt Nam</p>
+
+    <div class="app-grid">
+      <div class="app-card"><div class="app-icon">⛽</div><h4>Dầu khí</h4><p>Kiểm tra đường ống, bồn chứa, thiết bị chịu áp lực</p></div>
+      <div class="app-card"><div class="app-icon">✈️</div><h4>Hàng không</h4><p>Kiểm tra cánh, thân máy bay, động cơ, landing gear</p></div>
+      <div class="app-card"><div class="app-icon">🚢</div><h4>Đóng tàu</h4><p>Kiểm tra mối hàn vỏ tàu, kết cấu thép hàng hải</p></div>
+      <div class="app-card"><div class="app-icon">🏗️</div><h4>Kết cấu thép</h4><p>Kiểm tra mối hàn cầu, nhà xưởng, kết cấu chịu lực</p></div>
+      <div class="app-card"><div class="app-icon">🚗</div><h4>Ô tô & Sản xuất</h4><p>QC linh kiện, trục khuỷu, bánh răng, chi tiết đúc</p></div>
+      <div class="app-card"><div class="app-icon">⚡</div><h4>Năng lượng</h4><p>Kiểm tra tuabin, nồi hơi, đường ống nhiệt điện</p></div>
+      <div class="app-card"><div class="app-icon">🔬</div><h4>Kiểm định & Lab</h4><p>Phòng thí nghiệm NDT, trung tâm kiểm định</p></div>
+      <div class="app-card"><div class="app-icon">🏭</div><h4>Công nghiệp nặng</h4><p>Luyện kim, đúc, rèn, gia công cơ khí chính xác</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 5: TÀI LIỆU / BLOG ==================== -->
+<div class="page-divider" id="resources">PAGE 5 — TÀI LIỆU / BLOG (RESOURCES)</div>
+
+<section>
+  <div class="container">
+    <div class="section-badge">Tài liệu</div>
+    <h2 class="section-title">Blog & Tài liệu kỹ thuật</h2>
+    <p class="section-desc">Tin tức ngành NDT, hướng dẫn kỹ thuật, catalog sản phẩm</p>
+
+    <h3 style="margin-top:2rem;font-size:1rem;font-weight:600;color:var(--text2)">Bài viết mới nhất</h3>
+    <div class="blog-grid">
+      <div class="blog-card"><div class="blog-thumb">ẢNH BÀI VIẾT</div><div class="blog-body"><div class="blog-date">20/03/2026</div><h4>Hướng dẫn kiểm tra thẩm thấu màu (DPT) đúng chuẩn ISO 3452</h4><p>Quy trình 6 bước kiểm tra PT chuyên nghiệp...</p></div></div>
+      <div class="blog-card"><div class="blog-thumb">ẢNH BÀI VIẾT</div><div class="blog-body"><div class="blog-date">15/03/2026</div><h4>Eco Line: Vì sao hóa chất NDT xanh là tương lai?</h4><p>Xu hướng NDT thân thiện môi trường...</p></div></div>
+      <div class="blog-card"><div class="blog-thumb">ẢNH BÀI VIẾT</div><div class="blog-body"><div class="blog-date">10/03/2026</div><h4>So sánh Penetrant đỏ vs Penetrant huỳnh quang</h4><p>Khi nào dùng loại nào? Ưu nhược điểm...</p></div></div>
+    </div>
+
+    <h3 style="margin-top:3rem;font-size:1rem;font-weight:600;color:var(--text2)">Download tài liệu</h3>
+    <div class="download-grid">
+      <div class="dl-card"><div class="dl-icon">PDF</div><div class="dl-info"><h4>MR Chemie Product Catalog 2026</h4><p>Catalog đầy đủ sản phẩm — 48 trang</p></div></div>
+      <div class="dl-card"><div class="dl-icon">PDF</div><div class="dl-info"><h4>Eco Line Brochure</h4><p>Dòng sản phẩm NDT thân thiện môi trường</p></div></div>
+      <div class="dl-card"><div class="dl-icon">TDS</div><div class="dl-info"><h4>Technical Data Sheets</h4><p>Thông số kỹ thuật từng sản phẩm</p></div></div>
+      <div class="dl-card"><div class="dl-icon">▶</div><div class="dl-info"><h4>Video demo MR®114HB</h4><p>Demo bột từ huỳnh quang encapsulation</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PAGE 6: LIÊN HỆ ==================== -->
+<div class="page-divider" id="contact">PAGE 6 — LIÊN HỆ (CONTACT)</div>
+
+<section style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-badge">Liên hệ</div>
+    <h2 class="section-title">Kết nối với chúng tôi</h2>
+    <p class="section-desc">Gửi yêu cầu báo giá hoặc liên hệ tư vấn — phản hồi trong 24 giờ</p>
+
+    <div class="contact-grid">
+      <div>
+        <div class="contact-info">
+          <div class="ci-item"><div class="ci-icon">📍</div><div><h4>Trụ sở</h4><p>Số 32 Đường 27, KDC Vạn Phúc<br>P. Hiệp Bình, TP.HCM, Việt Nam</p></div></div>
+          <div class="ci-item"><div class="ci-icon">📞</div><div><h4>Hotline</h4><p style="color:var(--orange)">[Cần anh cung cấp]</p></div></div>
+          <div class="ci-item"><div class="ci-icon">✉️</div><div><h4>Email</h4><p style="color:var(--orange)">[Cần anh cung cấp]</p></div></div>
+          <div class="ci-item"><div class="ci-icon">💬</div><div><h4>Zalo</h4><p style="color:var(--orange)">[Cần anh cung cấp]</p></div></div>
+          <div class="ci-item"><div class="ci-icon">🕐</div><div><h4>Giờ làm việc</h4><p style="color:var(--orange)">[Cần anh cung cấp]</p></div></div>
+        </div>
+        <div class="contact-map">GOOGLE MAPS<br><small>Vị trí văn phòng Smart NDT</small></div>
+      </div>
+      <form class="contact-form" onsubmit="event.preventDefault();alert('Cảm ơn! Chúng tôi sẽ phản hồi trong 24h.')">
+        <div class="form-row">
+          <input type="text" placeholder="Họ và tên *" required>
+          <input type="text" placeholder="Công ty">
+        </div>
+        <div class="form-row">
+          <input type="email" placeholder="Email *" required>
+          <input type="tel" placeholder="Số điện thoại *" required>
+        </div>
+        <select>
+          <option value="">— Chọn sản phẩm quan tâm —</option>
+          <option>Dye Penetrant Testing (DPT)</option>
+          <option>Magnetic Particle Inspection (MPI)</option>
+          <option>UV Lamps & Equipment</option>
+          <option>Ultrasonic Couplants</option>
+          <option>Eco Line Products</option>
+          <option>Phụ kiện NDT</option>
+          <option>Tất cả sản phẩm</option>
+        </select>
+        <select>
+          <option value="">— Loại yêu cầu —</option>
+          <option>Yêu cầu báo giá</option>
+          <option>Tư vấn giải pháp NDT</option>
+          <option>Hỗ trợ kỹ thuật</option>
+          <option>Đặt hàng</option>
+          <option>Khác</option>
+        </select>
+        <textarea rows="4" placeholder="Mô tả yêu cầu của bạn..."></textarea>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Gửi yêu cầu</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="color:#fff"><div class="nav-logo-icon">S</div> SMART <span style="color:#4a9aea">NDT</span></div>
+        <p>SMART NDT CO., LTD — Nhà phân phối ủy quyền sản phẩm MR® Chemie tại Việt Nam. Giải pháp kiểm tra không phá hủy cho mọi ngành công nghiệp.</p>
+        <div class="footer-partner">
+          <div class="footer-partner-badge">MR Chemie GmbH</div>
+          <div class="footer-partner-badge">3AK Chemie Pvt Ltd</div>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Sản phẩm</h5>
+        <a href="#">Penetrant Testing</a>
+        <a href="#">Magnetic Particle</a>
+        <a href="#">UV Technology</a>
+        <a href="#">Ultrasonic Couplants</a>
+        <a href="#">Eco Line</a>
+        <a href="#">Phụ kiện NDT</a>
+      </div>
+      <div class="footer-col">
+        <h5>Công ty</h5>
+        <a href="#">Giới thiệu</a>
+        <a href="#">Ứng dụng</a>
+        <a href="#">Blog & Tin tức</a>
+        <a href="#">Tài liệu kỹ thuật</a>
+        <a href="#">Liên hệ</a>
+      </div>
+      <div class="footer-col">
+        <h5>Đối tác</h5>
+        <a href="https://www.mr-chemie.de" target="_blank">MR Chemie GmbH ↗</a>
+        <a href="https://3akchemie.com" target="_blank">3AK Chemie Pvt Ltd ↗</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SMART NDT CO., LTD. All rights reserved.</span>
+      <span>Nhà phân phối ủy quyền không độc quyền MR® Chemie tại Việt Nam</span>
+    </div>
+    <p class="footer-disclaimer">SMART NDT CO., LTD là nhà phân phối ủy quyền không độc quyền của 3AK Chemie Pvt Ltd cho sản phẩm MR® Chemie tại lãnh thổ Việt Nam. MR® Chemie là thương hiệu đã đăng ký của MR Chemie GmbH, CHLB Đức. Mọi tên thương hiệu và nhãn hiệu thuộc quyền sở hữu của chủ sở hữu tương ứng.</p>
+  </div>
+</footer>
+
+<script>
+// Highlight active nav on scroll
+const sections = document.querySelectorAll('.page-divider');
+const navLinks = document.querySelectorAll('.nav-menu a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if(window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.remove('active');
+    if(a.getAttribute('href') === '#' + current) a.classList.add('active');
+  });
+});
+// Filter buttons
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
